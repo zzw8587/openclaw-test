@@ -254,6 +254,36 @@ export const ModelsListResultSchema = Type.Object(
   { additionalProperties: false },
 );
 
+/** Live probe for a custom OpenAI-compatible provider endpoint. */
+export const ModelsProbeCustomParamsSchema = Type.Object(
+  {
+    baseUrl: NonEmptyString,
+    modelId: NonEmptyString,
+    apiKey: Type.Optional(NonEmptyString),
+    providerId: Type.Optional(NonEmptyString),
+  },
+  { additionalProperties: false },
+);
+
+export const ModelsProbeCustomResultSchema = Type.Union([
+  Type.Object(
+    {
+      ok: Type.Literal(true),
+      baseUrl: NonEmptyString,
+      endpoint: NonEmptyString,
+    },
+    { additionalProperties: false },
+  ),
+  Type.Object(
+    {
+      ok: Type.Literal(false),
+      error: NonEmptyString,
+      status: Type.Optional(Type.Integer()),
+    },
+    { additionalProperties: false },
+  ),
+]);
+
 /** Reads installed skill status, optionally for a selected agent. */
 export const SkillsStatusParamsSchema = Type.Object(
   {

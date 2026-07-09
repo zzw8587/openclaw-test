@@ -15,6 +15,7 @@ import type { CronModelSuggestionsState, CronState } from "./controllers/cron.ts
 import type { DevicePairingList } from "./controllers/devices.ts";
 import type { ExecApprovalRequest } from "./controllers/exec-approval.ts";
 import type { ExecApprovalsFile, ExecApprovalsSnapshot } from "./controllers/exec-approvals.ts";
+import type { CustomProviderForm } from "./controllers/model-config.ts";
 import type { SkillWorkshopState } from "./controllers/skill-workshop.ts";
 import type {
   ClawHubSearchResult,
@@ -265,6 +266,13 @@ export type AppViewState = {
   aiAgentsSearchQuery: string;
   aiAgentsActiveSection: string | null;
   aiAgentsActiveSubsection: string | null;
+  modelConfigForm: CustomProviderForm;
+  modelConfigSelectedProviderId: string | null;
+  modelConfigError: string | null;
+  modelConfigSuccessMessage: string | null;
+  modelConfigTesting: boolean;
+  modelConfigTestMessage: string | null;
+  modelConfigTestTone: "success" | "danger" | "info" | null;
   channelsLoading: boolean;
   channelsSnapshot: ChannelsStatusSnapshot | null;
   channelsError: string | null;

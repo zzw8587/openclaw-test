@@ -43,6 +43,7 @@ describe("iconForTab", () => {
       nodes: "monitor",
       dreams: "moon",
       config: "settings",
+      modelConfig: "plug",
       communications: "send",
       appearance: "spark",
       automation: "terminal",
@@ -79,6 +80,7 @@ describe("titleForTab", () => {
       nodes: "Nodes",
       dreams: "Dreaming",
       config: "Settings",
+      modelConfig: "Model Setup",
       communications: "Communications",
       appearance: "Appearance",
       automation: "Automation",
@@ -115,6 +117,7 @@ describe("subtitleForTab", () => {
       mcp: "MCP servers, auth, tools, and diagnostics.",
       infrastructure: "Gateway, web, browser, and media settings.",
       aiAgents: "Agents, models, skills, tools, memory, session.",
+      modelConfig: "Connect OpenAI-compatible APIs such as DeepSeek.",
       debug: "Snapshots, events, RPC.",
       logs: "Live gateway logs.",
     });
@@ -179,6 +182,7 @@ describe("tabFromPath", () => {
     expect(tabFromPath("/sessions")).toBe("sessions");
     expect(tabFromPath("/dreaming")).toBe("dreams");
     expect(tabFromPath("/dreams")).toBe("dreams");
+    expect(tabFromPath("/model-config")).toBe("modelConfig");
   });
 
   it("returns chat for root path", () => {
@@ -225,7 +229,13 @@ describe("inferBasePathFromPathname", () => {
 
 describe("TAB_GROUPS", () => {
   it("contains all expected groups", () => {
-    expect(TAB_GROUPS.map((g) => g.label)).toEqual(["chat", "control", "agent", "settings"]);
+    expect(TAB_GROUPS.map((g) => g.label)).toEqual([
+      "chat",
+      "control",
+      "models",
+      "agent",
+      "settings",
+    ]);
   });
 
   it("all tabs are unique", () => {

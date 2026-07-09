@@ -114,6 +114,7 @@ import {
   type ExecApprovalRequest,
 } from "./controllers/exec-approval.ts";
 import type { ExecApprovalsFile, ExecApprovalsSnapshot } from "./controllers/exec-approvals.ts";
+import { DEFAULT_CUSTOM_PROVIDER_FORM } from "./controllers/model-config.ts";
 import {
   loadSkillWorkshopProposals,
   type SkillWorkshopState,
@@ -451,6 +452,15 @@ export class OpenClawApp extends LitElement {
   @state() aiAgentsSearchQuery = "";
   @state() aiAgentsActiveSection: string | null = null;
   @state() aiAgentsActiveSubsection: string | null = null;
+  @state() modelConfigForm: import("./controllers/model-config.ts").CustomProviderForm = {
+    ...DEFAULT_CUSTOM_PROVIDER_FORM,
+  };
+  @state() modelConfigSelectedProviderId: string | null = null;
+  @state() modelConfigError: string | null = null;
+  @state() modelConfigSuccessMessage: string | null = null;
+  @state() modelConfigTesting = false;
+  @state() modelConfigTestMessage: string | null = null;
+  @state() modelConfigTestTone: "success" | "danger" | "info" | null = null;
 
   @state() channelsLoading = false;
   @state() channelsSnapshot: ChannelsStatusSnapshot | null = null;
