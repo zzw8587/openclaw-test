@@ -2416,3 +2416,117 @@
     margin-left: 0;
   }
 }
+
+/* Model config */
+.model-config-page {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.model-config-intro {
+  display: grid;
+  gap: 10px;
+}
+
+.model-config-intro__hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.model-config-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.model-config-list,
+.model-config-form-card {
+  display: grid;
+  gap: 14px;
+}
+
+.model-config-list__header,
+.model-config-form-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.model-config-list__rows {
+  display: grid;
+  gap: 8px;
+}
+
+.model-config-provider {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+.model-config-provider__body {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.model-config-provider__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.model-config-provider:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.model-config-provider--active {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.model-config-provider__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.model-config-provider__meta,
+.model-config-provider__status {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.model-config-form .field small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.model-config-form-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .model-config-layout {
+    grid-template-columns: 1fr;
+  }
+}

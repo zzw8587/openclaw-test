@@ -120,6 +120,15 @@ import {
   updateExecApprovalsFormValue,
 } from "./controllers/exec-approvals.ts";
 import { loadLogs } from "./controllers/logs.ts";
+import {
+  DEFAULT_CUSTOM_PROVIDER_FORM,
+  deleteModelConfig,
+  listCustomProvidersFromConfig,
+  loadCustomProviderForm,
+  probeModelConfig,
+  saveModelConfig,
+  setDefaultModelConfig,
+} from "./controllers/model-config.ts";
 import { loadNodes } from "./controllers/nodes.ts";
 import { loadPresence } from "./controllers/presence.ts";
 import {
@@ -217,6 +226,7 @@ import { renderExecApprovalPrompt } from "./views/exec-approval.ts";
 import { renderGatewayUrlConfirmation } from "./views/gateway-url-confirmation.ts";
 import { renderLoginGate } from "./views/login-gate.ts";
 import { renderMcp } from "./views/mcp.ts";
+import { renderModelConfig } from "./views/model-config.ts";
 import { renderOverview } from "./views/overview.ts";
 
 let pendingUpdate: (() => void) | undefined;
@@ -3985,6 +3995,116 @@ export function renderApp(state: AppViewState) {
                 }),
               ),
             )
+          : nothing}
+        ${state.tab === "modelConfig"
+          ? renderModelConfig({
+              connected: state.connected,
+              configLoading: state.configLoading,
+              configDirty: state.configFormDirty,
+              configSaving: state.configSaving,
+              configApplying: state.configApplying,
+              form: state.modelConfigForm,
+              providers: listCustomProvidersFromConfig(
+                (state.configForm ?? state.configSnapshot?.config ?? {}) as Record<string, unknown>,
+              ),
+              selectedProviderId: state.modelConfigSelectedProviderId,
+              error: state.modelConfigError,
+              successMessage: state.modelConfigSuccessMessage,
+              testing: state.modelConfigTesting,
+              testMessage: state.modelConfigTestMessage,
+              testTone: state.modelConfigTestTone,
+              onFormChange: (patch) => {
+                state.modelConfigForm = { ...state.modelConfigForm, ...patch };
+                state.modelConfigError = null;
+                state.modelConfigSuccessMessage = null;
+                state.modelConfigTestMessage = null;
+                state.modelConfigTestTone = null;
+                requestHostUpdate?.();
+              },
+              onSelectProvider: (providerId) => {
+                state.modelConfigSelectedProviderId = providerId;
+                state.modelConfigForm = loadCustomProviderForm(
+                  (state.configForm ?? state.configSnapshot?.config ?? {}) as Record<
+                    string,
+                    unknown
+                  >,
+                  providerId,
+                );
+                state.modelConfigError = null;
+                state.modelConfigSuccessMessage = null;
+                state.modelConfigTestMessage = null;
+                state.modelConfigTestTone = null;
+                requestHostUpdate?.();
+              },
+              onNewProvider: () => {
+                state.modelConfigSelectedProviderId = null;
+                state.modelConfigForm = { ...DEFAULT_CUSTOM_PROVIDER_FORM };
+                state.modelConfigError = null;
+                state.modelConfigSuccessMessage = null;
+                state.modelConfigTestMessage = null;
+                state.modelConfigTestTone = null;
+                requestHostUpdate?.();
+              },
+              onSetDefault: (providerId, modelId) => {
+                void setDefaultModelConfig(state, providerId, modelId, {
+                  disconnected: t("modelConfig.disconnected"),
+                  saveSuccess: t("modelConfig.setDefaultSuccess"),
+                }).then(() => {
+                  requestHostUpdate?.();
+                });
+              },
+              onDeleteProvider: (providerId) => {
+                if (!window.confirm(t("modelConfig.deleteConfirm", { providerId }))) {
+                  return;
+                }
+                void deleteModelConfig(state, providerId, {
+                  disconnected: t("modelConfig.disconnected"),
+                  deleteSuccess: t("modelConfig.deleteSuccess"),
+                }).then(() => {
+                  requestHostUpdate?.();
+                });
+              },
+              onTest: () => {
+                state.modelConfigTesting = true;
+                state.modelConfigTestMessage = null;
+                state.modelConfigTestTone = null;
+                state.modelConfigError = null;
+                requestHostUpdate?.();
+                void probeModelConfig(state.client, state.connected, state.modelConfigForm, {
+                  disconnected: t("modelConfig.disconnected"),
+                  missingApiKey: t("modelConfig.testMissingApiKey"),
+                }).then((result) => {
+                  state.modelConfigTesting = false;
+                  if (result.ok) {
+                    state.modelConfigForm = {
+                      ...state.modelConfigForm,
+                      baseUrl: result.baseUrl,
+                    };
+                    state.modelConfigTestTone = "success";
+                    state.modelConfigTestMessage = t("modelConfig.testSuccess", {
+                      endpoint: result.endpoint,
+                    });
+                  } else {
+                    state.modelConfigTestTone = "danger";
+                    state.modelConfigTestMessage = t("modelConfig.testFailed", {
+                      error: result.error,
+                    });
+                  }
+                  requestHostUpdate?.();
+                });
+              },
+              onSave: () => {
+                void saveModelConfig(state, {
+                  disconnected: t("modelConfig.disconnected"),
+                  saveSuccess: t("modelConfig.saveSuccess"),
+                }).then((ok) => {
+                  if (!ok && !state.modelConfigError) {
+                    state.modelConfigError = t("modelConfig.saveFailed");
+                  }
+                  requestHostUpdate?.();
+                });
+              },
+            })
           : nothing}
         ${state.tab === "dreams"
           ? renderDreaming({

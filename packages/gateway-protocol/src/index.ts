@@ -249,6 +249,10 @@ import {
   LogsTailResultSchema,
   type ModelsListParams,
   ModelsListParamsSchema,
+  type ModelsProbeCustomParams,
+  ModelsProbeCustomParamsSchema,
+  type ModelsProbeCustomResult,
+  ModelsProbeCustomResultSchema,
   type NodeDescribeParams,
   NodeDescribeParamsSchema,
   type NodeEventParams,
@@ -793,6 +797,9 @@ export const validateChannelsLogoutParams = lazyCompile<ChannelsLogoutParams>(
   ChannelsLogoutParamsSchema,
 );
 export const validateModelsListParams = lazyCompile<ModelsListParams>(ModelsListParamsSchema);
+export const validateModelsProbeCustomParams = lazyCompile<ModelsProbeCustomParams>(
+  ModelsProbeCustomParamsSchema,
+);
 export const validateSkillsStatusParams = lazyCompile<SkillsStatusParams>(SkillsStatusParamsSchema);
 export const validateToolsCatalogParams = lazyCompile<ToolsCatalogParams>(ToolsCatalogParamsSchema);
 export const validateToolsEffectiveParams = lazyCompile<ToolsEffectiveParams>(
@@ -1148,6 +1155,8 @@ export {
   PluginsUiDescriptorsParamsSchema,
   PluginsUiDescriptorsResultSchema,
   ModelsListParamsSchema,
+  ModelsProbeCustomParamsSchema,
+  ModelsProbeCustomResultSchema,
   SkillsStatusParamsSchema,
   ToolsCatalogParamsSchema,
   ToolsEffectiveParamsSchema,

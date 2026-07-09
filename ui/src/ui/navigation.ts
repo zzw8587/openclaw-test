@@ -9,6 +9,7 @@ export const TAB_GROUPS = [
     label: "control",
     tabs: ["overview", "activity", "workboard", "instances", "sessions", "usage", "cron"],
   },
+  { label: "models", tabs: ["modelConfig"] },
   { label: "agent", tabs: ["agents", "skills", "skillWorkshop", "nodes", "dreams"] },
   {
     label: "settings",
@@ -37,6 +38,7 @@ export type Tab =
   | "mcp"
   | "infrastructure"
   | "aiAgents"
+  | "modelConfig"
   | "debug"
   | "logs"
   | "dreams";
@@ -75,6 +77,7 @@ const TAB_PATHS: Record<Tab, string> = {
   mcp: "/mcp",
   infrastructure: "/infrastructure",
   aiAgents: "/ai-agents",
+  modelConfig: "/model-config",
   debug: "/debug",
   logs: "/logs",
   dreams: "/dreaming",
@@ -221,6 +224,8 @@ export function iconForTab(tab: Tab): IconName {
       return "globe";
     case "aiAgents":
       return "brain";
+    case "modelConfig":
+      return "plug";
     case "debug":
       return "bug";
     case "logs":

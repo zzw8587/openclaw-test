@@ -1,0 +1,115 @@
+---
+description: OpenClaw 项目架构与本地前后端开发环境、启动命令
+alwaysApply: true
+---
+
+# OpenClaw 项目概览
+
+本仓库是 **OpenClaw** 多通道 AI Gateway。详细政策与边界见根目录 `AGENTS.md`；子目录有 scoped `AGENTS.md`。
+
+## 项目架构
+
+```
+openclaw/
+├── src/                    # 核心 TypeScript（Gateway、Agent、CLI、Channels 实现）
+├── ui/                     # Control UI 前端（Vite + Lit）
+├── packages/               # 共享包（含 gateway-protocol）
+├── extensions/             # 插件（provider、channel、工具等，pnpm workspace）
+├── apps/                   # 原生客户端（macOS / iOS / Android）
+├── docs/                   # 文档源（发布到 https://docs.openclaw.ai）
+└── dist/                   # 构建产物（含 dist/control-ui 静态资源）
+```
+
+| 层级 | 职责 | 关键路径 |
+|------|------|----------|
+| **Gateway（后端）** | WebSocket 控制面、HTTP、插件加载、Agent 运行时 | `src/gateway/`、`src/agents/` |
+| **Control UI（前端）** | 浏览器控制台 / Dashboard | `ui/` → 构建到 `dist/control-ui/` |
+| **Core** | 与插件无关的通用循环、配置、协议 | `src/` |
+| **Plugins** | 通过 `openclaw/plugin-sdk/*` 接入的扩展 | `extensions/*` |
+| **Channels** | 消息通道实现（Telegram、Discord 等） | `src/channels/**` |
+| **Protocol** | Gateway 协议定义 | `packages/gateway-protocol/` |
+
+**架构原则（摘要）：** Core 保持 plugin-agnostic；插件仅经 SDK 与 manifest 接入；运行时配置以 `~/.openclaw/openclaw.json` 为准；状态默认 SQLite。
+
+**用户态路径：**
+- 配置：`~/.openclaw/openclaw.json`
+- 工作区：`~/.openclaw/workspace`
+- 凭证：`~/.openclaw/credentials/`
+- 日志：`/tmp/openclaw/`
+
+## 本地开发环境
+
+| 项 | 要求 / 本机约定 |
+|----|----------------|
+| **Node.js** | 22.19+（推荐本机使用 `~/.local/node22`，Node 24 在本机 `pnpm install` 可能 OOM） |
+| **包管理器** | pnpm（源码 checkout 必须；见 `package.json` 的 `packageManager`） |
+| **PATH** | 每次新终端：`export PATH="$HOME/.local/node22/bin:$PATH"` |
+| **环境变量** | 仓库根目录 `.env`（可从 `.env.example` 复制）；Gateway token 等在 `~/.openclaw/openclaw.json` |
+
+## 首次初始化
+
+```bash
+export PATH="$HOME/.local/node22/bin:$PATH"
+cd <repo-root>
+
+pnpm install          # 依赖安装（需 Node 22）
+pnpm build            # 构建后端 + Control UI
+pnpm openclaw setup --baseline   # 初始化 ~/.openclaw 配置与工作区
+```
+
+## 启动前后端
+
+**后端 Gateway**（默认端口 **18789**，HTTP + WebSocket）：
+
+```bash
+# 开发热重载（推荐）
+OPENCLAW_GATEWAY_WATCH_ATTACH=0 pnpm gateway:watch:raw
+
+# 或跳过 channel 的 dev 模式
+pnpm gateway:dev
+```
+
+**前端 Control UI**（Vite dev server，端口 **5173**）：
+
+```bash
+pnpm ui:dev
+```
+
+**生产静态 UI**（由 Gateway 直接托管，无需 Vite）：
+
+```bash
+pnpm ui:build    # 输出到 dist/control-ui/
+# Gateway 启动后访问 http://127.0.0.1:18789/
+```
+
+## 访问与登录
+
+| 方式 | URL |
+|------|-----|
+| Gateway 内置 UI | `http://127.0.0.1:18789/#token=<gateway-token>` |
+| Vite 开发 UI | `http://localhost:5173/?gatewayUrl=ws%3A%2F%2F127.0.0.1%3A18789#token=<token>` |
+
+生成带 token 的登录链接：
+
+```bash
+pnpm openclaw dashboard --no-open
+```
+
+Token 配置在 `gateway.auth`（`openclaw config set gateway.auth.mode token` + `gateway.auth.token`）。
+
+## 常用运维命令
+
+```bash
+pnpm openclaw gateway status    # Gateway 状态
+pnpm openclaw health            # 健康检查
+pnpm openclaw onboard           # 交互式引导（模型、渠道等）
+pnpm openclaw configure         # 修改配置
+pnpm openclaw doctor            # 诊断与修复
+```
+
+## Agent 协作提示
+
+- 改 `ui/` 时用 `pnpm ui:dev` 或改完后 `pnpm ui:build`；`gateway:watch` 不会自动重建 UI。
+- 改核心/插件后 Gateway watch 会自动重载；大改需 `pnpm build`。
+- 引用代码位置用仓库相对路径（如 `src/gateway/...`），勿写绝对路径。
+- 完整命令与验证规范见根 `AGENTS.md` 的 Commands / Validation 章节。

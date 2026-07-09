@@ -375,7 +375,7 @@ export const coreGatewayHandlers: GatewayRequestHandlers = {
     loadHandlers: loadWebHandlers,
   }),
   ...createLazyCoreHandlers({
-    methods: ["models.list"],
+    methods: ["models.list", "models.probeCustom"],
     loadHandlers: loadModelsHandlers,
   }),
   ...createLazyCoreHandlers({
