@@ -524,6 +524,13 @@
       "kind": "object-property",
       "name": "label",
       "path": "ui/src/ui/navigation.ts",
+      "text": "models"
+    },
+    {
+      "count": 1,
+      "kind": "object-property",
+      "name": "label",
+      "path": "ui/src/ui/navigation.ts",
       "text": "settings"
     },
     {
@@ -3254,20 +3261,6 @@
       "kind": "object-property",
       "name": "label",
       "path": "ui/src/ui/views/config.ts",
-      "text": "Agents"
-    },
-    {
-      "count": 1,
-      "kind": "object-property",
-      "name": "label",
-      "path": "ui/src/ui/views/config.ts",
-      "text": "AI & Agents"
-    },
-    {
-      "count": 1,
-      "kind": "object-property",
-      "name": "label",
-      "path": "ui/src/ui/views/config.ts",
       "text": "Approvals"
     },
     {
@@ -3450,13 +3443,6 @@
       "kind": "object-property",
       "name": "label",
       "path": "ui/src/ui/views/config.ts",
-      "text": "Memory"
-    },
-    {
-      "count": 1,
-      "kind": "object-property",
-      "name": "label",
-      "path": "ui/src/ui/views/config.ts",
       "text": "Messages"
     },
     {
@@ -3465,13 +3451,6 @@
       "name": "label",
       "path": "ui/src/ui/views/config.ts",
       "text": "Meta"
-    },
-    {
-      "count": 1,
-      "kind": "object-property",
-      "name": "label",
-      "path": "ui/src/ui/views/config.ts",
-      "text": "Models"
     },
     {
       "count": 1,
@@ -3513,21 +3492,7 @@
       "kind": "object-property",
       "name": "label",
       "path": "ui/src/ui/views/config.ts",
-      "text": "Session"
-    },
-    {
-      "count": 1,
-      "kind": "object-property",
-      "name": "label",
-      "path": "ui/src/ui/views/config.ts",
       "text": "Setup Wizard"
-    },
-    {
-      "count": 1,
-      "kind": "object-property",
-      "name": "label",
-      "path": "ui/src/ui/views/config.ts",
-      "text": "Skills"
     },
     {
       "count": 1,
@@ -3542,13 +3507,6 @@
       "name": "label",
       "path": "ui/src/ui/views/config.ts",
       "text": "Theme"
-    },
-    {
-      "count": 1,
-      "kind": "object-property",
-      "name": "label",
-      "path": "ui/src/ui/views/config.ts",
-      "text": "Tools"
     },
     {
       "count": 1,

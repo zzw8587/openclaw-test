@@ -23,6 +23,8 @@ import {
   type JsonSchema,
 } from "./config-form.shared.ts";
 import { analyzeConfigSchema, renderConfigForm, SECTION_META } from "./config-form.ts";
+import type { ProbeDefaultModelParams, ProbeDefaultModelResult } from "./config-models-default.ts";
+import { getModelsSectionMeta } from "./config-models-section.ts";
 
 const BORDER_RADIUS_LABELS: Record<BorderRadiusStop, string> = {
   0: "None",
@@ -118,6 +120,7 @@ export type ConfigProps = {
   onWebPushUnsubscribe?: () => void;
   onWebPushTest?: () => void;
   onRequestUpdate?: () => void;
+  onProbeDefaultModel?: (params: ProbeDefaultModelParams) => Promise<ProbeDefaultModelResult>;
 };
 
 // SVG Icons for sidebar (Lucide-style)
@@ -425,14 +428,14 @@ const SECTION_CATEGORIES: SectionCategory[] = [
   },
   {
     id: "ai",
-    label: "AI & Agents",
+    label: t("tabs.aiAgents"),
     sections: [
-      { key: "agents", label: "Agents" },
-      { key: "models", label: "Models" },
-      { key: "skills", label: "Skills" },
-      { key: "tools", label: "Tools" },
-      { key: "memory", label: "Memory" },
-      { key: "session", label: "Session" },
+      { key: "agents", label: t("tabs.agents") },
+      { key: "models", label: t("configModels.sectionTitle") },
+      { key: "skills", label: t("tabs.skills") },
+      { key: "tools", label: t("configModels.tools") },
+      { key: "memory", label: t("configModels.memory") },
+      { key: "session", label: t("configModels.session") },
     ],
   },
   {
@@ -528,7 +531,7 @@ function resolveSectionMeta(
   label: string;
   description?: string;
 } {
-  const meta = SECTION_META[key];
+  const meta = key === "models" ? getModelsSectionMeta() : SECTION_META[key];
   if (meta) {
     return meta;
   }
@@ -1831,6 +1834,9 @@ export function renderConfig(props: ConfigProps) {
                           rawAvailable,
                           disabled: props.loading || !props.formValue,
                           unsupportedPaths: analysis.unsupportedPaths,
+                          connected: props.connected,
+                          onRequestUpdate: requestUpdate,
+                          onProbeDefaultModel: props.onProbeDefaultModel,
                           onPatch: props.onFormPatch,
                           searchQuery: props.searchQuery,
                           activeSection: props.activeSection,

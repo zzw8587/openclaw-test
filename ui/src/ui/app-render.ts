@@ -1701,6 +1701,27 @@ export function renderApp(state: AppViewState) {
       updateConfigRawValue(state, next);
     },
     onRequestUpdate: requestHostUpdate,
+    onProbeDefaultModel: async (params) => {
+      const result = await probeModelConfig(
+        state.client,
+        state.connected,
+        {
+          providerId: params.providerId,
+          modelName: params.modelId,
+          baseUrl: params.baseUrl,
+          apiKey: "",
+          hasStoredApiKey: params.hasStoredApiKey,
+        },
+        {
+          disconnected: t("modelConfig.disconnected"),
+          missingApiKey: t("modelConfig.testMissingApiKey"),
+        },
+      );
+      if (result.ok) {
+        return { ok: true, endpoint: result.endpoint };
+      }
+      return { ok: false, error: result.error };
+    },
     onFormPatch: (path: Array<string | number>, value: unknown) =>
       updateConfigFormValue(state, path, value),
     onReload: () => void loadConfig(state, { discardPendingChanges: true }),

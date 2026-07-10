@@ -49,7 +49,7 @@ function normalizeString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function resolveDefaultModelRef(config: Record<string, unknown>): string | null {
+export function resolveDefaultModelRef(config: Record<string, unknown>): string | null {
   const defaults = asRecord(asRecord(config.agents)?.defaults);
   const model = defaults?.model;
   if (typeof model === "string") {
@@ -80,7 +80,7 @@ function buildModelRef(providerId: string, modelId: string): string {
   return `${providerId}/${modelId}`;
 }
 
-function applyPrimaryModelToConfig(
+export function applyPrimaryModelToConfig(
   config: Record<string, unknown>,
   model: string,
 ): Record<string, unknown> {

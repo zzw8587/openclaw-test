@@ -2530,3 +2530,246 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Models config section (Settings → AI & Agents → Models) */
+.cfg-models-section {
+  display: grid;
+  gap: 16px;
+}
+
+.cfg-models-general__title,
+.cfg-models-providers__title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.cfg-models-providers__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cfg-models-providers__subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.cfg-models-providers__empty,
+.cfg-models-provider__models-empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+.cfg-models-providers__list {
+  display: grid;
+  gap: 10px;
+}
+
+.cfg-models-provider,
+.cfg-models-model,
+.cfg-models-advanced {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.cfg-models-provider__header,
+.cfg-models-model__header,
+.cfg-models-advanced__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.cfg-models-provider__header::-webkit-details-marker,
+.cfg-models-model__header::-webkit-details-marker,
+.cfg-models-advanced__header::-webkit-details-marker {
+  display: none;
+}
+
+.cfg-models-provider__name,
+.cfg-models-model__title {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.cfg-models-provider__summary {
+  color: var(--muted);
+  font-size: 12px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cfg-models-provider__chevron,
+.cfg-models-model__chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.cfg-models-provider__chevron svg,
+.cfg-models-model__chevron svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cfg-models-provider[open] .cfg-models-provider__chevron,
+.cfg-models-model[open] .cfg-models-model__chevron {
+  transform: rotate(180deg);
+}
+
+.cfg-models-provider__remove,
+.cfg-models-model__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cfg-models-provider__remove:hover:not(:disabled),
+.cfg-models-model__remove:hover:not(:disabled) {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.cfg-models-provider__remove svg,
+.cfg-models-model__remove svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cfg-models-provider__body,
+.cfg-models-model__body,
+.cfg-models-advanced__body {
+  padding: 0 14px 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.cfg-models-provider__essentials-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.cfg-models-provider__essentials .cfg-field__label,
+.cfg-models-model__body .cfg-models-provider__essentials .cfg-field__label {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.cfg-models-provider__models-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+
+.cfg-models-provider__models-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.cfg-models-provider__add-model {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cfg-models-provider__add-model:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cfg-models-provider__models {
+  display: grid;
+  gap: 8px;
+}
+
+.cfg-models-model {
+  background: color-mix(in srgb, var(--bg) 50%, var(--card));
+}
+
+.cfg-models-advanced__header {
+  font-size: 13px;
+  color: var(--muted);
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.cfg-models-default__header {
+  margin-bottom: 12px;
+}
+
+.cfg-models-default__title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.cfg-models-default__subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.cfg-models-default__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cfg-models-default__field {
+  flex: 1;
+  min-width: min(100%, 280px);
+}
+
+.cfg-models-default__select {
+  width: 100%;
+  box-sizing: border-box;
+  /* cfg-input's background shorthand used to reset repeat → tiled chevrons */
+  background-repeat: no-repeat;
+  background-size: 14px 14px;
+}
+
+.cfg-models-default__current {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.cfg-models-default__current--muted {
+  color: var(--muted);
+}
+
+.cfg-models-default .callout {
+  margin-top: 10px;
+}

@@ -5,6 +5,8 @@ import { normalizeLowercaseStringOrEmpty } from "../string-coerce.ts";
 import type { ConfigUiHints } from "../types.ts";
 import { matchesNodeSearch, parseConfigSearchQuery, renderNode } from "./config-form.node.ts";
 import { hintForPath, humanize, schemaType, type JsonSchema } from "./config-form.shared.ts";
+import type { ProbeDefaultModelParams, ProbeDefaultModelResult } from "./config-models-default.ts";
+import { renderModelsConfigSection } from "./config-models-section.ts";
 
 export type ConfigFormProps = {
   schema: JsonSchema | null;
@@ -19,6 +21,9 @@ export type ConfigFormProps = {
   revealSensitive?: boolean;
   isSensitivePathRevealed?: (path: Array<string | number>) => boolean;
   onToggleSensitivePath?: (path: Array<string | number>) => void;
+  connected?: boolean;
+  onRequestUpdate?: () => void;
+  onProbeDefaultModel?: (params: ProbeDefaultModelParams) => Promise<ProbeDefaultModelResult>;
   onPatch: (path: Array<string | number>, value: unknown) => void;
 };
 
@@ -432,6 +437,10 @@ export function renderConfigForm(props: ConfigFormProps) {
         </div>
       </div>
     `;
+  }
+
+  if (activeSection === "models" && !subsectionContext) {
+    return renderModelsConfigSection(props);
   }
 
   const renderSectionCard = (params: {
