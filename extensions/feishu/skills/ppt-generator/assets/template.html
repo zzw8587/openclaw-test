@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PPT Generator Deck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Inter', 'HarmonyOS Sans SC', 'Source Han Sans SC', system-ui, sans-serif; }
+    #app { position: relative; width: 100vw; height: 100vh; max-width: calc(100vh * 9 / 16); margin: 0 auto; overflow: hidden; background: #0a0a0a; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.12; animation: drift 28s ease-in-out infinite alternate; pointer-events: none; }
+    .blob-1 { width: 55vw; height: 55vw; background: #3b82f6; top: -15%; left: -10%; }
+    .blob-2 { width: 45vw; height: 45vw; background: #6366f1; bottom: -10%; right: -10%; animation-delay: -8s; }
+    .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 8% 10%; text-align: center; opacity: 0; transform: translateY(12px); transition: opacity 0.45s ease, transform 0.45s ease; pointer-events: none; }
+    .slide.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .progress { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100vw, calc(100vh * 9 / 16)); height: 4px; background: rgba(255,255,255,0.08); z-index: 20; }
+    .progress-bar { height: 100%; background: #fff; transition: width 0.35s ease; }
+    .dots { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 21; }
+    .dot { width: 6px; height: 6px; border-radius: 9999px; background: rgba(255,255,255,0.25); transition: background 0.3s; }
+    .dot.active { background: #fff; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(6%, 4%) scale(1.08); } }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <!-- SLIDES: replace this block with generated slides -->
+    <section class="slide active" data-type="cover">
+      <h1 class="text-white font-black text-4xl md:text-5xl leading-tight mb-4">标题占位</h1>
+      <p class="text-gray-400 font-light text-lg">副标题占位</p>
+    </section>
+    <section class="slide" data-type="statement">
+      <p class="text-white font-bold text-3xl md:text-4xl leading-snug">一屏只讲一件事。</p>
+    </section>
+    <section class="slide" data-type="closing">
+      <p class="text-white font-black text-3xl">谢谢</p>
+    </section>
+    <div class="progress"><div class="progress-bar" id="progressBar" style="width: 33%"></div></div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const bar = document.getElementById('progressBar');
+      const dotsRoot = document.getElementById('dots');
+      let index = 0;
+      slides.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'dot' + (i === 0 ? ' active' : '');
+        dotsRoot.appendChild(d);
+      });
+      const dots = Array.from(dotsRoot.children);
+      function show(i) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => s.classList.toggle('active', n === index));
+        dots.forEach((d, n) => d.classList.toggle('active', n === index));
+        bar.style.width = ((index + 1) / slides.length * 100) + '%';
+      }
+      function next() { show(index + 1); }
+      function prev() { show(index - 1); }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); next(); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prev(); }
+      });
+      let touchX = null;
+      document.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; });
+      document.addEventListener('touchend', (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) dx < 0 ? next() : prev();
+        touchX = null;
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>

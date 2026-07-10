@@ -1,0 +1,8 @@
+{
+  "owner": "wwlyzzyorg",
+  "slug": "ppt-generator",
+  "version": "1.0.0",
+  "source": "clawhub",
+  "installRef": "@wwlyzzyorg/ppt-generator",
+  "bundledWith": "feishu"
+}
